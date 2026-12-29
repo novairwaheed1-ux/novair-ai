@@ -1,0 +1,47 @@
+{
+  "motion": [
+    {"name":"GSAP + ScrollTrigger","install":"npm i gsap","docs":"https://gsap.com/docs/v3/","use":"pinned scroll scenes, timelines"},
+    {"name":"Lenis","install":"npm i lenis","docs":"https://lenis.darkroom.engineering/","use":"smooth scroll"},
+    {"name":"Framer Motion","install":"npm i framer-motion","docs":"https://www.framer.com/motion/","use":"React animation"},
+    {"name":"Anime.js","install":"npm i animejs","docs":"https://animejs.com/documentation/","use":"lightweight animation"}
+  ],
+  "webgl": [
+    {"name":"Three.js","install":"npm i three","docs":"https://threejs.org/docs/","use":"3D scenes, product objects"},
+    {"name":"React Three Fiber","install":"npm i three @react-three/fiber @react-three/drei","docs":"https://docs.pmnd.rs/react-three-fiber","use":"3D in React"},
+    {"name":"OGL","install":"npm i ogl","docs":"https://github.com/oframe/ogl","use":"lightweight WebGL/shaders"},
+    {"name":"Curtains.js","install":"npm i curtainsjs","docs":"https://www.curtainsjs.com/","use":"image distortion shaders"},
+    {"name":"PixiJS","install":"npm i pixi.js","docs":"https://pixijs.com/","use":"2D canvas effects"}
+  ],
+  "components": [
+    {"name":"shadcn/ui","install":"npx shadcn@latest init","docs":"https://ui.shadcn.com/","use":"base components, restyle heavily"},
+    {"name":"Radix UI","install":"npm i @radix-ui/react-dialog @radix-ui/react-dropdown-menu","docs":"https://www.radix-ui.com/","use":"accessible primitives"},
+    {"name":"MUI","install":"npm i @mui/material @emotion/react @emotion/styled","docs":"https://mui.com/","use":"dashboards"},
+    {"name":"Ant Design","install":"npm i antd","docs":"https://ant.design/","use":"admin panels"},
+    {"name":"Chakra UI","install":"npm i @chakra-ui/react","docs":"https://chakra-ui.com/","use":"fast UI"},
+    {"name":"Mantine","install":"npm i @mantine/core @mantine/hooks","docs":"https://mantine.dev/","use":"components and hooks"},
+    {"name":"HeroUI","install":"npm i @heroui/react","docs":"https://www.heroui.com/","use":"modern components"},
+    {"name":"Aceternity UI","install":"copy from docs","docs":"https://ui.aceternity.com/","use":"crazy effects"},
+    {"name":"Magic UI","install":"copy from docs","docs":"https://magicui.design/","use":"animated effects"},
+    {"name":"React Bits","install":"copy from docs","docs":"https://reactbits.dev/","use":"animated text/backgrounds"}
+  ],
+  "style": [
+    {"name":"Tailwind CSS","install":"npm i tailwindcss @tailwindcss/vite","docs":"https://tailwindcss.com/","use":"styling"},
+    {"name":"DaisyUI","install":"npm i -D daisyui","docs":"https://daisyui.com/","use":"themes"},
+    {"name":"Flowbite","install":"npm i flowbite","docs":"https://flowbite.com/","use":"components"}
+  ],
+  "assets": [
+    {"name":"Lucide","install":"npm i lucide-react","docs":"https://lucide.dev/","use":"icons"},
+    {"name":"Heroicons","install":"npm i @heroicons/react","docs":"https://heroicons.com/","use":"icons"},
+    {"name":"Simple Icons","install":"npm i simple-icons","docs":"https://simpleicons.org/","use":"brand icons"},
+    {"name":"Google Fonts","install":"link in index.html","docs":"https://fonts.google.com/","use":"fonts, Arabic display fonts"},
+    {"name":"Unsplash","install":"hotlink/source","docs":"https://unsplash.com/","use":"photos"},
+    {"name":"Pexels","install":"hotlink/source","docs":"https://www.pexels.com/","use":"photos and video"}
+  ],
+  "database": [
+    {"name":"Firebase","install":"npm i firebase","docs":"https://firebase.google.com/docs","use":"auth, firestore, storage"},
+    {"name":"Supabase","install":"npm i @supabase/supabase-js","docs":"https://supabase.com/docs","use":"postgres, auth, storage"},
+    {"name":"Prisma","install":"npm i prisma @prisma/client","docs":"https://www.prisma.io/docs","use":"ORM"},
+    {"name":"Drizzle","install":"npm i drizzle-orm","docs":"https://orm.drizzle.team/","use":"ORM"},
+    {"name":"SQLite","install":"npm i better-sqlite3","docs":"https://github.com/WiseLibs/better-sqlite3","use":"local database"}
+  ]
+}

@@ -18,3 +18,5 @@ This project is a cutting-edge AI-powered platform designed to revolutionize use
 
 ## Note
 This project is currently under active development. Please follow the guidelines above for consistent and safe contributions.
+## Website design tasks
+Before designing or building any website, read DESIGN-RULES.md and design-libraries.json, and look at references/design-examples/. Default to crazy immersive Awwwards style, install only the libraries the design needs, and never ship a generic template.
