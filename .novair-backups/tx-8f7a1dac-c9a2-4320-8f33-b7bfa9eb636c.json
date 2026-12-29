@@ -1,0 +1,63 @@
+{
+  "transactionId": "8f7a1dac-c9a2-4320-8f33-b7bfa9eb636c",
+  "createdAt": "2026-12-28T16:02:32.250Z",
+  "reason": "تنظيم هيكل مجلدات المشروع لتحسين التنظيم والصيانة",
+  "snapshots": [
+    {
+      "relativePath": "src/app",
+      "resolvedPath": "/Users/novirwaheedsamir/Downloads/novair-ai-3 2/src/app",
+      "existedBefore": false,
+      "wasDirectory": false,
+      "previousContentBase64": null
+    },
+    {
+      "relativePath": "src/components/core",
+      "resolvedPath": "/Users/novirwaheedsamir/Downloads/novair-ai-3 2/src/components/core",
+      "existedBefore": false,
+      "wasDirectory": false,
+      "previousContentBase64": null
+    },
+    {
+      "relativePath": "src/components/features",
+      "resolvedPath": "/Users/novirwaheedsamir/Downloads/novair-ai-3 2/src/components/features",
+      "existedBefore": false,
+      "wasDirectory": false,
+      "previousContentBase64": null
+    },
+    {
+      "relativePath": "src/hooks",
+      "resolvedPath": "/Users/novirwaheedsamir/Downloads/novair-ai-3 2/src/hooks",
+      "existedBefore": false,
+      "wasDirectory": false,
+      "previousContentBase64": null
+    },
+    {
+      "relativePath": "src/store",
+      "resolvedPath": "/Users/novirwaheedsamir/Downloads/novair-ai-3 2/src/store",
+      "existedBefore": false,
+      "wasDirectory": false,
+      "previousContentBase64": null
+    },
+    {
+      "relativePath": "src/utils/helpers",
+      "resolvedPath": "/Users/novirwaheedsamir/Downloads/novair-ai-3 2/src/utils/helpers",
+      "existedBefore": false,
+      "wasDirectory": false,
+      "previousContentBase64": null
+    },
+    {
+      "relativePath": "src/utils/constants",
+      "resolvedPath": "/Users/novirwaheedsamir/Downloads/novair-ai-3 2/src/utils/constants",
+      "existedBefore": false,
+      "wasDirectory": false,
+      "previousContentBase64": null
+    },
+    {
+      "relativePath": "",
+      "resolvedPath": "/Users/novirwaheedsamir/Downloads/novair-ai-3 2",
+      "existedBefore": true,
+      "wasDirectory": true,
+      "previousContentBase64": null
+    }
+  ]
+}

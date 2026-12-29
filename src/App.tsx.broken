@@ -1,0 +1,43 @@
+import React, { useState } from 'react';
+import './index.css';
+import AgentDashboard from './components/agent/AgentDashboard';
+import TaskList from './components/agent/TaskList';
+
+interface Task {
+  id: string;
+  title: string;
+  status: 'pending' | 'running' | 'completed' | 'failed';
+}
+
+const App: React.FC = () => {
+  const [tasks, setTasks] = useState<Task[]>([
+    { id: '1', title: 'تحليل المشروع', status: 'completed' },
+    { id: '2', title: 'إنشاء ملفات جديدة', status: 'running' },
+    { id: '3', title: 'اختبار الأداء', status: 'pending' },
+  ]);
+
+  const handleNewTask = () => {
+    const newTask: Task = {
+      id: Date.now().toString(),
+      title: 'مهمة جديدة',
+      status: 'pending'
+    };
+    setTasks([...tasks, newTask]);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white">
+      <header className="bg-white dark:bg-gray-800 shadow p-4">
+        <h1 className="text-2xl font-bold">NOVAIR AI</h1>
+      </header>
+      <main className="container mx-auto p-4">
+        <AgentDashboard onNewTask={handleNewTask} />
+        <div className="mt-4">
+          <TaskList tasks={tasks} />
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default App;

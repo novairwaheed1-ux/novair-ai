@@ -1,0 +1,8 @@
+node_modules/
+.wa-auth/
+.env
+.env.*
+dist/
+*.log
+*.bak
+.DS_Store
