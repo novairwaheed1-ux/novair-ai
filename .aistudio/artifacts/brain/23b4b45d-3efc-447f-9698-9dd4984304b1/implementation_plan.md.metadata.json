@@ -1,6 +1,0 @@
-{
-  "summary":  "Comprehensive implementation plan for NOVAIR AI, a local-first personal autonomous AI assistant built with React, TypeScript, Tailwind CSS, an Express + SQLite preview/bridge server, and a complete Tauri 2 Rust macOS desktop backend communicating with local Ollama models.",
-  "updatedAt":  "2026-12-28T06:06:25.523346677Z",
-  "requestFeedback":  true,
-  "userFacing":  true
-}

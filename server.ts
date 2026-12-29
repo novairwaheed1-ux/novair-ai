@@ -2035,7 +2035,7 @@ async function startServer() {
   }
 
   const port = Number(process.env.PORT || 3000);
-  httpServer.listen(port, '0.0.0.0', () => {
+  httpServer.listen(port, '127.0.0.1', () => {
     console.log(`NOVAIR AI server listening on http://localhost:${port}`);
   });
 }

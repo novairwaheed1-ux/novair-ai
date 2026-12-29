@@ -6,3 +6,11 @@ dist/
 *.log
 *.bak
 .DS_Store
+data/
+.vite/
+.novair-backups/
+.aistudio/
+*.broken
+*.db
+*.db-shm
+*.db-wal
