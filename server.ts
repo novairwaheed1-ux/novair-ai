@@ -1538,6 +1538,9 @@ async function startServer() {
           break;
         }
 
+        if (turnText && accumulatedText.endsWith(turnText)) {
+          accumulatedText = accumulatedText.slice(0, accumulatedText.length - turnText.length);
+        }
         conversationHistory.push({
           role: 'assistant',
           content: turnText,
