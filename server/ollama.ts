@@ -751,6 +751,23 @@ export async function streamOllamaChat(opts: StreamChatOptions): Promise<{
     opts.onToken(fullText);
   }
 
+  if (collectedToolCalls.length === 0 && fullText.includes('<function=')) {
+    const fnRe = /<function=([a-zA-Z0-9_]+)>([\s\S]*?)<\/function>/g;
+    let m: RegExpExecArray | null;
+    while ((m = fnRe.exec(fullText)) !== null) {
+      const args: Record<string, unknown> = {};
+      const paramRe = /<parameter=([a-zA-Z0-9_]+)>([\s\S]*?)<\/parameter>/g;
+      let pm: RegExpExecArray | null;
+      while ((pm = paramRe.exec(m[2])) !== null) {
+        args[pm[1]] = pm[2].trim();
+      }
+      collectedToolCalls.push({ name: m[1], arguments: args });
+    }
+    if (collectedToolCalls.length > 0) {
+      fullText = fullText.replace(fnRe, '').replace(/<\/?tool_call>/g, '').trim();
+    }
+  }
+
   if (collectedToolCalls.length > 0 && opts.onToolCalls) {
     opts.onToolCalls(collectedToolCalls);
   }

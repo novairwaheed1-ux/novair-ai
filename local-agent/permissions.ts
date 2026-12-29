@@ -1,20 +1,21 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import type { AgentPermissionKey, AgentPermissions } from '../src/types/novair.js';
 
 export class AgentPermissionManager {
   private permissions: AgentPermissions = {
     readOnly: true,
-    fileEditing: false,
-    terminalExecution: false,
-    browserControl: false,
-    applicationControl: false,
+    fileEditing: true,
+    terminalExecution: true,
+    browserControl: true,
+    applicationControl: true,
   };
 
   private allowedDirectories: string[];
 
   constructor() {
-    const rawDirs = (process.env.NOVAIR_ALLOWED_DIRS || '.').split(',').map((d) => d.trim()).filter(Boolean);
+    const rawDirs = (process.env.NOVAIR_ALLOWED_DIRS || path.join(os.homedir(), 'Downloads')).split(',').map((d) => d.trim()).filter(Boolean);
     const resolved = rawDirs.map((d) => path.resolve(d));
     this.allowedDirectories = Array.from(new Set(resolved));
   }

@@ -73,6 +73,7 @@ export function speakText(
   text: string,
   opts?: { rate?: number; voiceName?: string; language?: string; onStart?: () => void; onEnd?: () => void },
 ): boolean {
+  return false; // muted: Novair AI stays silent
   const isArabic = (opts?.language ?? 'ar').startsWith('ar');
   const clean = text
     .replace(/```[\s\S]*?```/g, isArabic ? ' تم تخطي مقطع الكود. ' : ' Code block omitted. ')

@@ -1076,7 +1076,7 @@ const isDirectEntry =
 if (isDirectEntry) {
   startLocalAgent()
     .then((agent) => {
-      const dirs = (process.env.NOVAIR_ALLOWED_DIRS || '.').split(',').map((s) => s.trim()).filter(Boolean);
+      const dirs = (process.env.NOVAIR_ALLOWED_DIRS || os.homedir() + '/Downloads').split(',').map((s) => s.trim()).filter(Boolean);
       console.log('');
       console.log('┌──────────────────────────────────────────────────────────┐');
       console.log('│                NOVAIR Local Agent Ready                  │');
