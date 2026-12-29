@@ -20,7 +20,6 @@ export function HandControl() {
           const thumbUp = lm[4].y < lm[3].y && lm[4].y < lm[8].y;
           if (up === 4) { lastRef.current = Date.now(); setLabel('✋ وقفت'); stopSpeaking(); }
           else if (thumbUp && up === 0) { lastRef.current = Date.now(); setLabel('👍 تمام'); speakText('تمام', { language: 'ar' }); }
-          else if (up === 2) { lastRef.current = Date.now(); window.dispatchEvent(new Event('novair-peace')); }
         });
         camera = new Camera(video, { onFrame: async () => { if (alive) await hands.send({ image: video }); }, width: 320, height: 240 });
         camera.start();

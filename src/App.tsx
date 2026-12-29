@@ -19,7 +19,6 @@ import { FingerprintLock } from './components/FingerprintLock';
 import { PresenceLock } from './components/PresenceLock';
 import { HandControl } from './components/HandControl';
 import { MemoryRecall } from './components/MemoryRecall';
-import { WakeWord } from './components/WakeWord';
 import { HomeExperience, type SuggestedPromptItem } from './components/home/HomeExperience';
 import { MessageBubble } from './components/messages/MessageBubble';
 import { MemoryModal } from './components/modals/MemoryModal';
@@ -994,7 +993,6 @@ function NovairWorkspaceShell({
         <HandControl />
         <MemoryRecall />
         <PresenceLock onLock={() => setFaceUnlocked(false)} />
-        <WakeWord onCommand={handleJarvisCommand} />
         
         {/* 3-Zone Top Navigation Bar */}
         <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-[var(--novair-border-subtle)] bg-[var(--novair-bg)]/95 px-4 backdrop-blur-sm">
