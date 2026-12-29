@@ -635,6 +635,8 @@ export async function streamOllamaChat(opts: StreamChatOptions): Promise<{
   let evalCount: number | undefined;
   let promptEvalCount: number | undefined;
   let streamingEventsReceived = 0;
+  let pendingVisible = '';
+  let suppressToolText = false;
   const collectedToolCalls: Array<{ name: string; arguments: Record<string, unknown>; malformed?: string }> = [];
 
   const processNdjsonLine = (rawLine: string) => {
@@ -678,7 +680,35 @@ export async function streamOllamaChat(opts: StreamChatOptions): Promise<{
 
     if (chunk.message?.content) {
       fullText += chunk.message.content;
-      opts.onToken(chunk.message.content);
+      pendingVisible += chunk.message.content;
+      let visible = '';
+      for (;;) {
+        if (suppressToolText) {
+          const end = pendingVisible.indexOf('</tool_call>');
+          if (end === -1) {
+            pendingVisible = pendingVisible.slice(-12);
+            break;
+          }
+          pendingVisible = pendingVisible.slice(end + '</tool_call>'.length);
+          suppressToolText = false;
+          continue;
+        }
+        const starts = ['<function=', '<tool_call>']
+          .map((t) => pendingVisible.indexOf(t))
+          .filter((i) => i !== -1);
+        if (starts.length > 0) {
+          const start = Math.min(...starts);
+          visible += pendingVisible.slice(0, start);
+          pendingVisible = pendingVisible.slice(start);
+          suppressToolText = true;
+          continue;
+        }
+        const keep = Math.min(pendingVisible.length, 11);
+        visible += pendingVisible.slice(0, pendingVisible.length - keep);
+        pendingVisible = pendingVisible.slice(pendingVisible.length - keep);
+        break;
+      }
+      if (visible) opts.onToken(visible);
     }
 
     if (Array.isArray(chunk.message?.tool_calls) && chunk.message.tool_calls.length > 0) {
@@ -751,7 +781,12 @@ export async function streamOllamaChat(opts: StreamChatOptions): Promise<{
     opts.onToken(fullText);
   }
 
-  if (collectedToolCalls.length === 0 && fullText.includes('<function=')) {
+  if (pendingVisible && !suppressToolText && !pendingVisible.includes('<function=') && !pendingVisible.includes('<tool_call>')) {
+    opts.onToken(pendingVisible);
+  }
+  pendingVisible = '';
+
+  if (fullText.includes('<function=')) {
     const fnRe = /<function=([a-zA-Z0-9_]+)>([\s\S]*?)<\/function>/g;
     let m: RegExpExecArray | null;
     while ((m = fnRe.exec(fullText)) !== null) {
@@ -761,11 +796,9 @@ export async function streamOllamaChat(opts: StreamChatOptions): Promise<{
       while ((pm = paramRe.exec(m[2])) !== null) {
         args[pm[1]] = pm[2].trim();
       }
-      collectedToolCalls.push({ name: m[1], arguments: args });
+      if (collectedToolCalls.length === 0) collectedToolCalls.push({ name: m[1], arguments: args });
     }
-    if (collectedToolCalls.length > 0) {
-      fullText = fullText.replace(fnRe, '').replace(/<\/?tool_call>/g, '').trim();
-    }
+    fullText = fullText.replace(fnRe, '').replace(/<\/?tool_call>/g, '').trim();
   }
 
   if (collectedToolCalls.length > 0 && opts.onToolCalls) {
