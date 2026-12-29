@@ -16,8 +16,6 @@ import { NovairMark } from './components/common/NovairMark';
 import { ToastContainer, type ToastItem } from './components/common/ToastContainer';
 import { Composer } from './components/composer/Composer';
 import { FingerprintLock } from './components/FingerprintLock';
-import { PresenceLock } from './components/PresenceLock';
-import { HandControl } from './components/HandControl';
 import { MemoryRecall } from './components/MemoryRecall';
 import { HomeExperience, type SuggestedPromptItem } from './components/home/HomeExperience';
 import { MessageBubble } from './components/messages/MessageBubble';
@@ -990,9 +988,7 @@ function NovairWorkspaceShell({
 
       {/* Main Platform Surface */}
       <main className="flex min-w-0 flex-1 flex-col">
-        <HandControl />
         <MemoryRecall />
-        <PresenceLock onLock={() => setFaceUnlocked(false)} />
         
         {/* 3-Zone Top Navigation Bar */}
         <header className="flex h-14 shrink-0 items-center justify-between gap-4 border-b border-[var(--novair-border-subtle)] bg-[var(--novair-bg)]/95 px-4 backdrop-blur-sm">
